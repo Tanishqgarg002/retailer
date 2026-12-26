@@ -76,6 +76,7 @@ redisSubscriber.on('message',(channel,message)=>{
 })
 
 
+
 redisSubscriber.subscribe(
     'sales_updates',
     'customer_updates',
