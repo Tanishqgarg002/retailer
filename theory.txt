@@ -1,0 +1,472 @@
+1. what is vite, webpack and difference b/w vite, webpack and create react app?
+-> CRA: zero-configuration, no-flexibility; 
+   webpack: build tool, module bundler, bundles code into optimised files for efficient loading in browsers, highly flexible, for large projects; 
+   vite: fast, serves modules on demand to browser, improves startup time; 
+
+2. how to manage different versions of node on same machine
+-> NVM (node version manager) can be used to do so; Although there is no official NVM for windows, the one made by 'coreybutler' can be used successfully; 
+
+3. npx: tool that comes with npm and allows you to execute packages without installing them globally; 
+
+4. -D in CLI: instructs that this package is development dependency; 
+
+5. postcss: transforming tool of tailwind CSS
+
+6. autoprefixer: postcss plugin that adds vendor prefixes to CSS rules; 
+
+7. what is postgreSQL?
+-> relational DB, powerful & open source, object relational (object oriented features), ACID compliant; 
+   install postgresql and pgadmin (GUI); make a separate user instead of using superuser; 
+
+8. diff. b/w commonJS & ESmodules?
+-> they are module systems used in JS; they define how JS code is organized into modules & how dependencies are managed b/w them; 
+	cjs: require(), module.exports={}, sync.. loading, .js
+	ESm: import, export, async.. loading, .mjs, .js(with "type":"module" in package.json)
+
+9. concept of pool in postgreSQL and dependency injection and factory function?
+-> instead of making new connections for using DB, use pool that can have a fixed max no. of clients. For executing a single query, simply use pool (the client which is idle will execute it); 
+dependency injection: Dependency injection is a powerful design pattern that promotes loose coupling, testability, and maintainability. Instead of creating a dependency, some other external source injects it into this resource;
+factory function: those functions that return (create) objects without need of 'new' keyword; 
+
+10. use of app.use() and router.use() in express?
+->  app.use() is used for requests that come at that application-level. (it is recommended to create only single 'app' in main application file in backend)
+    router.use() is used for requests that come at that route; 
+
+11. understand this language: const authRouter = require('./auth'); // Import the router
+	app.use('/api/auth', authRouter); // Mount the router at /api/auth
+->  this is how it is done in main application file; 
+
+12. what is monkey patching? how can it be used? and its limitations?
+->  monkey patching: is a technique where new definition of a function is defined; this can be done for diagnostic info. Its limitation is that it becomes harder to maintain the code; 
+
+13. diff. b/w query parameters and URL parameters and their use cases?
+->  query parameters are sent in request URL in key-value pairs following a '?' and separated by & and can be accessed by request.query; it is generally for filtering etc.
+    URL parameters are sent in request URL as paths like ../material/leather for which specific request handlers are maintained in code; it is generally for locating a resource;
+
+14. why not to store media files into database and only the metadata of where they are stored on external place?
+->  DB txns are expensive and storing media files can cause DB bloating leading to performance compromisation; but it all depends on specific use-cases; Different systems like Hadoop etc. are used by large tech companies; 
+
+15. data sent through form-submission when method='get' is through query-parameters; when method='post', then through request body; 
+
+16. why content-type in request header is important when data is sent using request body?use of 'multipart/form-data'?
+->  data in request body can be sent in various formats like JSON etc. which is specified in content-type header; 'multipart/form-data' as content-type is used for sending complex data, media files over HTTP; 
+
+17. how .env contents are implemented in production?how can we skip explicitly including config info like during db connection process etc.?
+->  libraries like dotenv are used to simulate what environment variables are offered by the system where our code is running/hosted; specifying env variables in .env file with correct variable names can help us in avoiding to write config info for db connection explicitly; 
+
+18. PUT vs PATCH?
+->  PUT is idempotent and more suitable when whole of the resource is to be updated (complete updates)
+    PATCH is non-idempotent and more suitable when a part of resource is to be updated; (partial updates)
+
+19. the finally block will execute before the function actually returns in try or catch block.
+
+20. what does delete, insert and update query returns?Use of 'returning' clause in postgresql?
+->  delete, update and insert returns no. of affected rows; adding 'returning' clause at the end of query followed by * or column names; gives those field values of affected rows; 
+
+21. multiple responses to a single request can cause errors; 
+
+22. what is diff. b/w 'return response.json()' and 'response.json()' as a line of code in a function?
+->  response.json() will send the response and the function will continue to execute the code following this line of code; where as 'return res.json()' will send response and will return from function; 
+
+23. what is diff. b/w response.json() and response.send()?
+->  data can be sent in response in various formats; response.json() sends in json format and .send() allows to send in any format; 'express.js' automatically sets 'content-type' for res.send() based on type of data; and content-type of res.json() is always application/json; 
+
+24. Use of request body with GET requests is strongly discouraged.
+
+25. how to query a table based on field that stores timestamps based on given interval?what is the data type of this field?
+->  postgresql has a data type named 'timestamp'; create new Date object with the date in required format and then use it in sql query to compare that field; 
+
+26. what is SQL injection? how can it be prevented?
+->  code injection technique in which malicious sql statements are inserted into entry fields; best way out is to sanitize input data and use prepared statements (parameterized queries) so that input is not taken as sql statements; 
+
+27. POST vs PUT?
+->  POST: for creating a resource; it is non-idempotent; PUT: for complete update of the resource, it is idempotent; 
+
+28. tips for efficient SQL querying: use EXISTS instead of IN; don't use select distinct; don't prefer SELECT *, go for specific fields; don't use negative queries like NOT IN; 
+
+29. what is && and @> operation in postgreSQL?
+->  && is array overlap operator in postgresql which returns true if at least one element exists in both arrays (LHS and RHS) and false otherwise; 
+    @> is contains operator in postgresql which works on array data types, range data types, JSONB, HSTORE etc. and returns true if RHS is subset of LHS and false otherwise; 
+
+30. what are HTTP status codes?how many classes?what classes?
+->  5 classes: 1xx: informational; 2xx: success; 3xx: redirection; 4xx: client error; 5xx: server error; 100: continue; 200: OK; 201: created; 301: moved permanently; 400: bad request; 401: unauthorizesd; 404: not-found; 429: too many request; 500: internal server error; 
+
+31. what are REST principles?
+->  REST: representational state transfer; it is a set of principles for designing web services for them to be scalable, flexible, interoperable; some core principles: 1. client-server arch; 2. stateless; 3. cacheable; 4. layered system (proxies, load balancers) (client should not need to know if they are communicating with server or any intermediary); 5. uniform interface: most imp. & has 4 constraints: 1. resource identification in requests(using URIs); 2. resource manipulation through representations(like JSON..); 3. self-descriptive messages; 4. Clients discover available actions dynamically through hypermedia links in responses.; 
+
+32. what is cross site scripting? How can it be prevented?
+->  cross site scripting: type of security vulnerability found in web applications; attacker injects malicious scripts into the webpage that when opened by another user displays abnormal content or activity; It can be done by entering executable line of code in the input boxes of the website; prevention: 1. input sanitization; 2. encode output (escape output); 
+
+33. how can input sanitization be done?
+->  1. character filtering: remove or escape potentially harmful chars like HTML special chars, SQL injection chars etc. 2. encode output like in place of '<' write '&lt'; 
+
+34. what do you mean when we say 'POST' is non-idempotent and 'PUT' is idempotent?
+->  it means that those request handlers for those requests must fulfill these conditions. code written should be such that it conforms to these behaviour of the endpoint; these are just rules that need to be enforced while developing endpoints; 
+
+35. what is scope chain in js?
+->  it refers to behaviour when inside a block, a variable is accessed; if js engine can find that variable in this block scope then fine otherwise it will move outwards and check at each level of scope until global scope; 
+
+36. why is it imp. to mention resource identifier in request URL?
+->  acc. to REST principles: resources must be identified with requests and it also helps in caching the response of a request;  
+
+37. what is soft deletion or logical deletion?what are its benefits?
+->  it refers to when we instead of deleting the record from database; we set one of its fields to be (like discontinued) to be true; it helps in future recovery of the data (if required); 
+
+38. what issue faced with creating request handler for updating invoices?what all are possible approaches?how is it handled here?
+->  issue: it is cumbersome to monitor and update all the corresponding invoice_items of the updated invoice; 
+    possible approaches: 1. delete all the already existing invoice_items of any invoice and then insert the current invoice_items; here it would exhaust primary key of invoice_items table
+			2. use UUIDs for primary key for invoice_items table; here it would lead to increased storage consumption; 
+    approach used here: make separate handlers for invoice_items and invoices; and edit both independently of each other; 
+
+39. even though DBMSs like MySQL and postgreSQL use SQL, still there are many differences in terms of commands, execution etc., why is it so?
+->  SQL provides layout of the basic planning and execution of queries; still it depends on the DBMS, as they have their own flow of execution, tradeoffs etc. eg: 'full outer join' is not available in MySQL and has to be implemented using left join, right join and union; 
+
+40. what is meant by idempotent?
+->  it means that subsequent effects of any request has same effect as the first request has.
+
+41. what is snake case, kebab case, pascal case? where is snake case used?
+->  snake case: snake_case; kebab case: kebab-case; pascal case: PascalCase; snake case is used for naming columns in DBs.
+
+42. why is it imp. to store dates in postgresql as date data type?
+->  postgresql has many in-built functions for executing various types of queries like find days left till that date, diff of days b/w two dates etc. 
+
+43. what are most common data types in postgreSQL?
+->  INT, BIGINT, SMALLINT, VARCHAR(), TEXT, DATE, ENUM, TIMESTAMP (with / without time zones), array, JSON, JSONB, HSTORE, BOOL, CHAR(), REAL, DECIMAL( , ), INTERVAL (stores duration of time), UUID, INET (for IPv4,6), MACADDR (stores MAC addrs), SERIAL (equv. to INT AUTO INCREMENT), BIGSERIAL, SMALLSERIAL etc.
+
+44. learn the use of regular expressions?
+->  regex are of very great importance for string matching, string checking etc. in backend, frontend and db; 
+
+45. why its better to have separate look up tables for fields like categories, season, materials, style etc. rather than making ENUM data type?
+->  if ENUM is used then it would be hard to find products with style='x', future additions of new types of styles will also be very hard; so separate tables are made & their primary keys are used as foreign keys
+
+46. what is SERIAL in postgreSQL?
+->  it is equivalent to INTEGER AUTO INCREMENT; BIGSERIAL (BIGINT) and SMALLSERIAL (SMALLINT) also exist; 
+
+47. why materials and products have many-to-many relationship rather than one-to-many?
+->  each product can have more than one materials and each material can be used in more than one products; 
+
+48. why many-to-many relationship is better approach than using Array data type in postgreSQL for fields like materials in products table?
+->  it makes it easy to query all the products with specific materials.
+
+49. what issues are there with querying items sold of specific sku within the given interval?how is it handled here?what is the role of indexes here?
+->  to query sold quantity of any sku b/w given interval is tough; possible approaches are: maintaining summary tables from time to time like weekly, nightly etc. or it can be served on-demand basis; indexing the 'invoice_date' is also an option; or partitioning data into monthly or yearly partitions; here: we are using on-demand serving approach; 
+
+50. why functions should not be used on indexed columns in WHERE clause?
+->  it can prevent the effective use of indexing; 
+
+51. Standard SQL UNIQUE constraints generally allow multiple rows to have NULL in any one of the columns participating in the constraint. However, the combination of non-null values must still be unique. If you need to treat NULL values as equal for the purpose of uniqueness in this combination (e.g., only one row can have NULL for color, a specific price, and a specific size), you might need to explore database-specific options or use triggers with caution. 
+
+52. what are array aggregation and string aggregation techniques in postgreSQL?
+->  ARRAY_AGG(column_name) can help in aggregating all the values of the rows grouped together using GROUP BY clause and make it an array; string agg: STRING_AGG(column_name, ', '): values are concatenated using comma and space; 
+
+53. why GROUP BY clause should include all the non-aggregated columns that are being returned (or selected); 
+->  it is because relevant rows should get grouped; 
+
+54. what is MVC pattern?
+->  Model View Controller: it is design architecture for applications where application is made of 3 inter dependent sections: view(interact with the user), model( handle business logic and database access), controller (communicates b/w view & model, structures data to sent to model or view); 
+
+55. what is graphQL and its use in retail store application?
+->  GraphQL is a query language for API & server-side runtime; developed by facebook & later open-sourced; Different parts of your application (e.g., product listings, admin dashboards, reporting tools) will have different data requirements. GraphQL's flexibility allows you to tailor data fetching precisely for each view without needing to create specific API endpoints on the backend for every possible data combination.
+
+56. how is postgreSQL's query optimizer (cost-based) is useful to us? how to ensure if it is making the best choices?
+->  say, if we send SQL query with various JOINS and it also has WHERE clause with the conditions on the tables that are in JOINS, then optimizer will place the relevant WHERE clause of any table near its JOIN statement hence improving performance. The optimizer makes a query tree and finds the least cost path to execute the query. Use 'EXPLAIN ANALYZE' to check if it is working correctly.
+
+57. GROUP BY has to be used if aggregate functions are used. GROUP BY should then be used on all the non-aggregated fields that are returned(selected).
+
+58. what is the benefit of EXISTS over JOIN in SQL queries?
+->  during scenarios where we only require to check if relevant fields corresponding to this record in other tables exist or not without the need to retrieve those related fields as well, we use EXISTS instead of JOIN. it significantly improves performance; 
+
+59. benefits of dynamic query building?
+->  it is particularly useful in coding request handlers for filtering that may or mayn't include some fields.
+
+60. how would the field increment/decrement query look like?use of GREATEST() and concurrency control?
+->  it is simply: SET field_name=field_name+ ($1); GREATEST() is just like max() in C++; if several client connections are changing the state of database then concurrecny control has to be established;
+
+61. IN operator is case-sensitive by default in postgreSQL.
+
+62. why is it better to send ids for various fields from frontend to backend to filter out items than sending names of those fields?
+->  ids provide data integrity whereas with 'names' we will have to take care of case-sensitivity; will have to match exact names; among other issues;
+
+63. how do search engines understand the content of images in order to rank the web pages?
+->  search engines take help of 'alt_text' that is written for each image in HTML, it may contain certain things about image that can help the non-visual mode user to understand what the image is about; 
+
+64. how to use JSON aggregation to create json objects; 
+->  use: JSON_AGG(json_build_object('url',image_url,'alt',alt_text)) AS images; it helps to create an array of JSON objects with following format and style; 
+
+65. what problem faced while framing SQL query for retrieving complete details of a specific product_id? why 'JOIN' (inner join) should not be used for retrieving complete details of specific product_id? and why 'LEFT JOIN' is used?what is COALESCE()? what is unnest()?what is concatenation operator in postgreSQL?what is Double Precision in postgreSQL?
+->  issues are in using appropriate type of JOIN and use of correct aggregation functions at correct places; as we definitely want to fetch product details, so use LEFT JOIN to retrieve values even if those rows doesn't have relevant fields in those tables. If INNER JOIN is used, then only rows that has non-null value in relevant fields in joined tables will be retrieved. COALESCE() function takes variable no. of arguments and returns first non-null value among them; UNNEST(): takes an array as argument and expands it to an array of set of rows, it is useful to iterate over an array within a query to check those elements against some conditions; || is concatenation operator; DOUBLE PRECISION: 15 decimal digits precision; 
+
+66. what is postgis? how is it beneficial?
+->  it is an extension that needs to be installed and configured with the database; it provides various spatial functions; it provides a data type POINT that stores (longitude,latitude) and helps in various spatial functions like ST_...(); quite helpful in easily finding the distance and check if two points are in a given range; 
+
+67. why is using parentheses with IN operator in postgreSQL is imp. if want to use parameterised queries?
+->  field_name IN ($1); using parenthesis instructs the driver to expect an array for this placeholder which is good from security point of view. If parenthesis is not used then any array in form of string can also be given to it which can cause vulnerabilities; 
+
+68. how to use middleware in express?
+->  router.use((req,res,next)={.....next()}); use it before the handlers you wish to use middleware on; 
+
+69. which placeholder is used in postgreSQL: (?) or ($1) ?
+->  ($1) is used in postgreSQL, (?) is used in others like MySQL etc. 
+
+70. why router.get('/:id',..) for retrieving by id and router.get('/',...) for filtering are not appropriate?what issues are there?how to handle them?
+->  they are inappropriate because: if only single filter is given to filtering request as query parameter(ofcourse). It could well be confused b/w that single query parameter being path parameter of 'id' request; it can be handled by using word 'filter' in request handler url path; 	
+
+71. what is meaning of ($2::date);why is =ANY() is better than IN ()?
+->  '::' is SQL syntax for type cast, it is followed by the name of data type; as parameters are sent as strings by driver, it helps the DB know the intended data type, otherwise it tries to automatically infer it from the context; 'ANY' is primarily targeted for array data types, whereas 'IN' gets comma separated values as list which can reduce performance in case of arrays; 
+
+72. what is race condition scenario in frontend routing?How it occured?what are possible ways of resolving it?
+->  it occurs when buttons for navigation are quickly pressed, it results in undefined value for route leading to white screen; possible solutions: 1. debouncing (helps in inserting some delay), 2. using state variables; Although, here it wasn't due to race condition, as I later got to known, it was due to selection of text inside the button which has 'data-value' as undefined and hence leading to error. solution is to use event.currentTarget... to take out that data value instead of event.target....; 'currentTarget' only focus on element on which 'onClick' handler is attached to; whereas 'target' focus on the exact element that originated the event; 
+
+73. what is the diff. b/w debouncing and setTimeOut?
+->  in case of setTimeOut: when function is called, a new timer starts and when all the respective timers end, they call function individually that many times; whereas in case of debouncing: function is only called once; 
+
+74. how to manage storage of inventory for each store? what are possible approaches?which is used here?
+->  it is crucial to maintain the available stock at each store. possible approaches: 1. maintaining separate stock tables for each store. it is tedious task. 2. maintaining a single 'inventory' table that stores quantity of each variety of product at each store, it is a standard way of doing things; 
+
+75. how to store attributes-type field like 'location_in_store' for inventory table that holds some attributes?which approach is used here?
+->  possible approaches: 1. using composite type 'location_attributes' by making it. 2. using JSONB, 3. using Array Data Type; 
+
+76. how to implement searching top 5 most relevant customer accounts acc. to the partial entered phone number?
+->  when the characters entered by user in the input field becomes more than 2, make GET request to backend for relevant cust. info. To prevent excessive requests, debounce the function being called when user enters. It ensures that request will only be sent to backend if a fixed certain time has passed since last key press.
+
+77. what does input element's type set to 'tel' means?
+->  the 'type' attribute in input element does not enforce strict rules for that type, instead it will allow alphanumeric as 'type' helps the browser to identify the type of input expected into this field; 
+
+78. what are the various options to send data from one component to another in react?
+->  possible approaches: 1. parent to child: As attributes; when a component (parent) renders another component(child), it can pass data as attributes to child which child can access using props; 2. child to parent: parent passes callback functions to child which child runs and sets some state of parent through them; 3. unrelated components: Context API; 4. grandparent to nested child & complex state mgmt.: Redux; 5. unrelated: using 'state' in 'navigate' in react-router-dom; 
+
+79. why tabIndex={0} is used in html?
+->  it is used to make non-focusable elements like div etc. to be focusable; 
+
+80. why only event object has to be passed as argument in event handlers in react?
+->  because react itself serves the required arguments directly to the functions inside body of arrow functions that are assigned to event handlers of any element like input element; 
+
+90. role of json parse (.json()) in project? how are conversions of various variables done at each level (while sending from frontend to backend and from backend to frontend) and also while backend interacts with database?
+->  JSON.parse() or response.json() converts the JSON to JS object. the values that were originally non-string before converting to JSON takes their original form on conversion back to JS object; while from frontend to backend: JS object is converted to JSON to be sent(all values to strings); on reaching the backend: JSON is parsed backed to JS object; While interacting with database: db drivers will automatically handle the conversion from JSON numbers to appropriate database column types;
+
+91. what is diff. b/w JSON and javaScript Object?
+->  JSON is the text-based data format used for serializing and transmitting structured data over a network. It's language-independent, meaning it can be easily parsed and generated by various programming languages; stricter syntax; where keys be enclosed in double quotes and can handle limited set of primitive data types (no functions, no undefined, no Dates); 
+JS object: is an in-memory DS; more lenient syntax; key-value pair where keys can be strings, numbers(quotes are optional) and supports wide variety of data types: string, number, functions, bool, object, date etc. 
+
+92. what is a valid javascript identifier?
+->  sequence of characters to name variables, functions, properties, classes etc. 1. start with letter, underscore or dollar, 
+
+93. what are the options to persist imp. details like JWT, store_id at frontend and send it with each request?what is diff. b/w sessionStorage and localStorage?what is use of customHTTPClient?
+->  various options to persist are: 1. localStorage (persists info even after window is closed, persistence across sessions), 2. sessionStorage (deleted when window is closed), 3. context API, redux(in-memory state) 4.  http-only cookies (more secure for storing JWT to prevent XSS); (any combination of these can also be used);; customHttpClient: it can be used to create a layout of the request to be sent with the necessary details like JWT etc automatically provided. We just need to pass data, url, headers etc. 
+
+94. what is event.preventDefault() in javaScript?where are its visible outcomes?
+->  each action has some default action associated with it, this method (.preventDefault()) is used to prevent that from happening and do custom handling; visible outcomes: when onKeyDown event occurs, for arrowUp and arrowDown deys, the scroll bar also scrolls; when form is submitted, it reloads the page; all this can be avoided by using e.preventDefault(); 
+
+95. which http method must be used for login?
+->  POST must be used for login because login credentials must be sent securely hence in request body which is not available in GET; 
+
+96. why is immutability imp. in react state updates?
+->  react doesn't re-render the page on change of state variable if it is modified in-place because the memory address of that value remains same, so to trigger immediate re-render, try copying the value of the state in a new variable and then setting that state to that new variable; 
+
+97. what do you mean by autocomplete with tags? how can it be implemented?
+->  in this frontend design idea, there is an input element and when user types, dropdown list appears with relevant options and then the user clicks an option and that option appears besides input element with a x(cross) sign; user can select more than one options for that input; it can easily be implemented by making a state variable "selectedOptions" an array holding selected objects; 
+
+98. what is the diff. focus and click event in js html?
+->  focus event: it can be triggered by programmatically, keyboard, mouse etc; it tells that the element is ready for to receive input;;; click event: it is generally when user clicks mouse left button into that element; 
+
+99. how to get very early and very futuristic dates in js?
+->  as Date object in js identifies dates by milliseconds; so passing very small/large no. eg: (new Date(-86700000000..)) can give us very earlier or very futuristic dates; -minus sign gives before UNIX EPOCH (1970) and +plus sign gives after that; 
+
+100. what are the various methods to pass an array as query parameter in requests to backend?what are various methods to pass an object?
+->  methods to pass an array: 1. repeated Key (useSearchParams() API of js can be used); 2. bracket notation 3. CSV (all array values are sent as single string separated by delimiter) 4. JSON stringify and URL encode (for complex arrays, URL size increases); 
+methods to pass an object: 1. JSON stringify and URL encode; 2. flatten object
+
+101. what is JWT?why it must be verified at backend?what steps are involved in it?
+->   jwt is json web token; has 3 parts: header (contains metadata, signing algo, type of token), payload (contains claims & data), signature (crucial part for security, created by encoded header, payload, secret key (or public key in case of asymm. encryp.), algo, and then signing them; 
+signature guarantees authenticity (issued by legitimate server) and integrity (not tampered since  last signed); 
+it should not be verified at frontend because it would require to bring secret key at frontend, which can be accessed by hacker & would create fake JWTs. so verification at backend; 
+steps are: 1. extracts token, 2. verifies signature (using secret key and checks if not tampered), 3. check claims (checks expiration, issuer), 4. check user existence (if not-suspended); 
+
+102. how to authorize if the user that has made request is allowed to access this backend service (role based)?
+->   after authentication middleware, add authorizeRole middleware that takes an array of permitted roles as arguments, it then validates if role in payload matches one in permitted list; 
+
+103. what is event loop in js?what are types of tasks in js and their order of execution?
+->   event loop is responsible for executing code, collecting & processing events and executing queued tasks. JS works in single-threaded env. that means only one piece of code runs at a time. components of event loop: 1. call stack(keeps track of function calls. when function invoked, it is pushed onto stack. when function finishes execution, it is popped off), 2.web API(provide browser features like setTimeout, DOM events etc.), 3. task queue(or macrotask queue, stores tasks waiting to be executed after call stack is empty, tasks queued by setTimeout, setInterval etc.); 4. microstask queue(high priority queue for promises etc., they are executed before that of task queue); 5. event loop: continuously checks if call stack is empty & pushes tasks from both queues for execution; 
+types of tasks in JS: 1. synchronous tasks(executed immediately on call stack, eg: function calls etc.), 2. microtasks (high priority async tasks, like promises & queueMicrotask), 3. macrotasks (lower priority async tasks, like setTimeout, setInterval and DOM events); 
+order of execution: 1. all sync tasks on call stack, 2. all microtasks in microtask queue, 3. the first task in macrotask queue, 4. repeat; 
+Timers (setTimeout) will always defer execution to the next event loop cycle, while microtasks resolve immediately after the current task.
+
+104. what will happen if only single instance is handling backend requests?
+->   1. requests enter a queue: when multiple requests hit same IP adddr and port, OS's network stack (TCP/IP stack) will queue these incoming connections; if it surpasses its capacity, then requests will be dropped; 
+     2. server framework handles concurrency: 
+     3. resource contention: regardless of concurrency model, if requests are coming faster than the single instance can process them or if they all require same limited resources; then it would lead to: increased latency(requests take longer to get response), timeouts(clients give up waiting if response takes too long), error rates(server becomes overloaded & returns 5xx), resource exhaustion(single instance might run out of CPU, memory or available network connections); 
+
+105. how is java/python diff. from Node.js in processing multiple tasks concurrently?what is diff. b/w CPU bound and I/O bound tasks?
+->   Node.js: uses event loop; CPU bound tasks(like heavy calculations, complex data transformations): if request has long synchronous CPU operation, it will block entire event loop; I/O-bound tasks(like db queries, file reads, network calls): when this operation is initiated, request handler doesn't wait synchronously, instead it sends request to underlying system (which uses threads for I/O), registers a callback, moves onto next request in event queue. when i/o operation completes, its callback is placed back in event queue to be processed by main thread. . this non-blocking nature helps single instance of Node.js to efficiently handle many concurrent I/O-bound connections; 
+
+106. how can single instance Node.js be optimised to handle requests concurrently?
+->   1. prioritize async. operations (leverage the event loop): always use non-blocking I/O (ensure all db calls, file system op, network requests etc. are async(using promises) instead of sync. versions of these); keep request handlers lean (express route handlers should do min. sync. work; their primary task should be to orchestrate async. operations)
+	2. offload CPU bound tasks: worker_threads module allows you to run CPU intensive JS operations in separate threads, isolated from main event loop; once thread is done, it sends request back to main thread which remains free to handle other incoming requests; 
+	3. caching: store frequently accessed data that doesn't change often in a fast, in-memory cache; 
+	4. database optimization: appropriate indexing; use JOINs or batching where appropriate; connection pooling;
+	5. Gzip: compress HTTP responses before sending to client; it reduces bandwidth usage & network transfer time; it itself is a sync. task but its very fast; 
+	6. rate limiting: prevent from DDoS attacks; 
+	7. Input validation and sanitization; 
+	8. logging and monitoring: 
+	9. use a reverse proxy; 
+
+107. what are uses of reverse proxy like NGINX?
+->   reverse proxy: type of server that sits in front of one or more web servers and intercepts client requests before they reach those servers, forwarding client requests to appropriate backend server then returning the server's response to client; 
+	NGINX (engine-X) is popular high-performance, open source web server that is widely used as reverse proxy, as well as load balancing, HTTP caching, and serving static content; 
+	various benefits are: security (DDoS, SSL), performance (load balancers, caching, static file serving), scalability (testing, backend changes); 
+
+108. what is SSL/TLS handshake?
+->   SSL: secure sockets layer (deprecated older protocol); TLS: Transport layer security (newer protocol); 
+	SSL handshake: fundamental process happens when web browser tries to connect to secure website using HTTPS; it's secret comm. and negotiation before any comm. is done; 
+	purpose: authentication (if server/domain name is not an imposter), key exchange (session keys for symmetric encryption of future comm.), cipher suite negotiation (both agree on crypotgraphic algo that'll be used for entire secure session)
+	steps: 1. client hello (client initiates handshake by sending message that consists of compatible TLS versions and cipher suites)
+	2. server hello (server responds with message that involves chosen TLS version and cipher suite along with server's TLS certificate (contains server's public key, domain name, issuer's digital signature))
+	3. client verifies certificate (client check the domain name and checks digital signature using public key of CA (certificate authority(issuer)), browsers have pre-installed list of trusted CAs) (if any of checks fail, client will terminate connection and display message "your connection is not private"
+	4. client key exchange (pre master secret): client generates random string of bytes and encrypts it using public key of server and send it; 
+	5. master secret generation: server decrypts the pre-master secret using private key; both will now independently generate same master secret, through which session keys would be formed; 
+	6. change cipher spec & finished messages: both send 'change cipher spec' messages to indicate session keys & cipher suite for future comm.; then they send 'finished' messages that is encrypted using session key (it confirms that handshake was successful); 
+
+109. what is microservices architecture?
+->   it is an architectural style for developing applications as collection of small, independent and loosely coupled services that communicate with each other through lightweight protocols; 
+	characteristics: 1. small (do one thing, do it well) & autonomous (they can be developed, deployed, scaled independently)
+	2. loosely coupled: minimal dependencies on each other; changes on one should not require changed to other; comm. through APIs, protocols, messaging queues; 
+	3. independently deployable; 4. organized around business capabilities; 5. data decentralisation; 6. polygot persistence & programming (can choose best tech stack for each specific service); 7. fault isolation (one failure should not bring down entire application); 8. small, dedicated teams (microservices encourage small, cross-functional teams (two pizza teams (can be fed by 2 pizzas))); 
+
+110. what is meant by containerization?how to run a container on your machine (like RabbitMQ)?
+->   it is a technology that packages software code along with all its dependencies (libraries, frameworks, conf. files etc.) into single, isolated, portable unit called container; this container can run on any computing environment regardless of underlying infrastructure; most popular technology is docker and orchestration platform is Kubernetes; 
+	comparison with virtual machines: VMs virtualize entire hardware stack, run their own full fledged OS on top of a host OS. Each VM has its own complete OS that makes it heavy, slow; 
+containers on other hand virtualize the operating system layer; they share host OS's kernel and don't run guest OS; it makes them lightweight, fast to start etc. 
+	benefits: 1. consistency & portability, 2. faster dev. & deploy., 3. efficient resource utilisation, 4. scalability, 5. fault isolation & resilience,
+	Running Docker container: docker desktop is installed; when use run a container like RabbitMQ, it means that it is running on our system only as daemon (a background process) responsible for managing container; container uses host machine's kernel, CPU, RAM; it downloads pre-built image that contains relevant configurations; Docker has network and filesystem isolation from host machine: docker runs its own isolated network namespace, container has its own IP address within docker's internal network; it can't directly communicate with others on local network unless ports are exposed; similarly filesystem isolation: container has its own filesystem isolation; 
+	'-p 5672:5672' port mapping: tells docker to map port 5672 on my host machine to port 5672 inside that container; traffic coming to host machine port is directed to that port;  
+
+111. how to update sales, inventory, customer data in real-time?what tech is used?what are benefits of diff. API servers and real-time servers?
+->   primary technology used is WebSockets; 
+	websockets: provide persistent, bi-directional communication channel b/w client and server; unlike HTTP, server can push data to clients whenever event occurs; 
+	pub/sub pattern: when many clients and many diff. types of real time data; don't want to broadcast everything to everyone; this pattern allows clients to subscribe to specific channels of interest and they are notified when events are published to those specific channels; 
+	dedicated real time service: for scale, it is better to have a separate WebSocket server diff. from main API server; allows decoupling; 
+	database triggers/change data capture: create db triggers that directly publish message to channels; or use CDC (like Debezium with kafka)
+	message queues (for decoupling): use MQs b/w core application logic and real-time WebSocket service; backend service publishes message to Queue, WebSocket service subscribes to this queue and on receiving message broadcasts it to connected clients; 
+
+112. what is diff. b/w app.listen(port) and http.createServer(app).listen(port)?
+->   app.listen(port): implicitly creates http.server instance; used for standard HTTP(S) appl.; less direct control over http.server instance; returns http.server instance; 
+	http.createServer(app).listen(port): explictly creates http.server instance; used when multiple services are running single server/port; more direct control; returns same; 
+
+113. For message queues in real-time updates, should each event type (add, delete, update) for each entity (customer, sales, inventory) have separate channel or one channel per entity?
+->   there must be separate channels for each entity; but there must not be separate channels for each event of each entity as it would lead to large no. of channels which would become hard to manage; 
+
+114. what are properties of rooms in Sockets.io?what is limitation of WebSockets?
+->   Rooms (channels) in socket.io are dynamically and implicitly created that means no explicit declaration is required. Whenever someone publishes or subscribes to a room, it gets created (if not existing before); rooms persist even if empty; 
+	Limitation: WebSockets is a transport layer technology; 
+
+
+115. what is redis?what are its benefits/use cases?what is Redis Pub/sub?
+->   REmote DIctionary Server, is an open-source, in-memory data structure store. Used primarily for database, cache, and messasge broker; 
+	Characteristics: 1. in-memory nature (store data in RAM, hence high speed, with sub-milliseconds of latency); 
+	2. NoSQL key-value DB: 'value' can be one of several powerful data structures: Strings, hashes, lists, sets, sorted sets etc. 
+	use cases: cache, message broker (PUB/SUB), database, Queues, rate limiting, session store; 
+	features: persistence, replication, high availability, lua scripting, atomic txns, clustering; 
+	Redis PUB/SUB: messaging paradigm, implemented within in-memory data store; used for building real-time features and decoupling components in distributed system; 
+	core concepts: publishers, subscribers, channels, messages;
+	limitation: no message persistence, no consumer groups, backpressure (if publishers are much faster than subscribers, messages can be lost)
+
+116. what is diff. Redis Pub/Sub and Kafka/RabbitMQ? what is diff. Kafka and RabbitMQ?
+->   differences: 1. persistence (Redis pub/sub messages are not persisted, rabbitMQ/kafka messages are persisted to disk)
+	2. guaranteed delivery (Redis "at most once" delivery, lost if no one listening; Rab/kaf "at least once" delivery)
+	3. backpressure (Redis has limited control; rab/kaf have robust mechanisms to handle backpressure)
+	4. consumer groups (rab/kaf has this feature)
+	RabbitMQ: 1. model: broker centered model with exchanges and queues
+	2. best for: transactional updates, task queues, decoupling services; 
+	Kafka: 1. model: distributed streaming platform; distributed, immutable log of events (topics); 
+	2. best for: processing vast amount of data in real time, event sourcing, real time analytics; 
+
+117. why can't message brokers like RabbitMQ and Kafka directly be used for real time updates instead of integrating them with websockets?
+->   WebSockets: client-server communication protocol; over a single TCP connection b/w client & server; browser compatible; 
+	Message brokers: inter-service communication and data distribution; own proprietary protocols that are not natively understood by web browsers; 
+	why? 1. protocol mismatch: browsers don't understand rabbitMQ's (AMQP) protocol or kafka's native protocol; 
+	2. security concerns: message brokers lack authentication, authorization; 	
+
+118. how is RabbitMQ server diff. from Node.js server?how to configure it and how its setup is done?
+->   RabbitMQ is written in Erlang (functional prog. lang. known for its highly concurrent, distributed, and fault-tolerant systems). Erlang run on its own Erlang Virtual machine; RabbitMQ needs Erlang runtime env. 
+	RabbitMQ has complex architecture and components; designed to run as 'service' (on windows) in background, means continuously running, highly available piece of software, not short lived application; 
+	Node.js applications, while they use system resources, operate at higher level from OS while Erlang runtime env. interacts with OS at lower level; 
+	So, Docker is best option to use RabbitMQ; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Important tailwind CSS style elements: 
+break-words
+focus:outline-none
+border-box
+max-h-[450px]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+

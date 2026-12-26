@@ -1,0 +1,380 @@
+# Database Schema for Retailer Backend
+//tables names are plural (though some are singular)
+## Tables
+
+### 1. customers
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(40), Not Null)
+- `phone_number` (char(10), Unique, Not Null)
+- `street_address` (varchar(50), NULL)
+- `town_id` (foreign key References towns(id))
+- `city_id` (Foreign Key References cities(id))
+- `state_id` (Foreign Key References states(id))
+- `preferred_language_id` (Foreign Key References preferred_languages(id),NUllable)
+- `marketing_consent` (BOOL, default: false)
+- `communication_preference` (VARCHAR(50), Nullable)
+- `gender_type_id` (Foreign Key References gender_type(id))
+- `age_group_id` (Foreign Key References age_groups(id))
+- `email` (varchar(50), Unique, Nullable) CONSTRAINT valid_email CHECK (email ~ '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')
+- `notes` (text, Nullable)
+- `cust_type_id` (Foreign Key References cust_types(id))
+- `dob` (Date, Default: NULL)
+- `anniversary` (Date, Default: NULL)
+- `bought_item_count` (INT, default: 0)
+- `returned_item_count` (INT, default: 0)
+- `last_purchase_date` (DATE, Nullable, Default: NULL)
+- `first_purchase_date` (DATE, Nullable, Default: NULL)
+- `total_spent` (Decimal, Default: 0.00)
+- `loyalty_points` (INT, Default: 0)
+- `deleted_at` (DATE, Nullable, Default:NULL)//for soft deletion
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 21. cust_types
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(40), Not NULL)
+- `deleted_at` (TIMESTAMP, Default: NULL)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 22. cities
+- `id` (SERIAL, PRIMARY KEY)
+- `name` (varchar(40), NOT NULL)
+- `zip_code` (varchar(10), NOT NULL)
+- `location` (POINT, Nullable) //to be used by installing postGIS; adjust SRID; use spatial functions (ST_..) for handling these fieds; it stores (longitude,latitude)
+- `deleted_at` (TIMESTAMP, Default: NULL)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 23. towns
+- `id` (SERIAL, PRIMARY KEY)
+- `name` (varchar(40), NOT NULL)
+- `location` (POINT, Nullable) //to be used by installing postGIS; adjust SRID; use spatial functions (ST_..) for handling these fieds; it stores (longitude,latitude)
+- `deleted_at` (TIMESTAMP, Default: NULL)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 24. states
+- `id` (SERIAL, PRIMARY KEY)
+- `name` (varchar(40), NOT NULL)
+- `deleted_at` (TIMESTAMP, Default: NULL)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 25. preferred_languages
+- `id` (SERIAL, PRIMARY KEY)
+- `name` (varchar(40), NOT NULL)
+- `deleted_at` (TIMESTAMP, Default: NULL)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 2. products 
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(40), Not Null)
+- `description` (Text, Nullable)
+- `brand_id` (Foreign Key, References brands(id))
+- `sole_material_id` (Foreign Key, References sole_materials(id))
+- `upper_material_id` (Foreign Key, References upper_materials(id))
+- `toe_shape_id` (Foreign Key, References toe_shapes(id))
+- `closure_type_id` (Foreign Key, References closure_types(id))
+- `heel_height_id` (Foreign Key, References heel_heights(id))
+- `season_id` (Foreign Key, References seasons(id))
+- `weight_type_id` (Foreign Key, References weight_types(id))
+- `style_id` (Foreign Key, References styles(id))
+- `gender_type_id` (Foreign Key, References gender_types(id))
+- `deleted_at` (Timestamp, Default: Null) run trigger to delete all the corresponding stock_items as well;
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 3. categories
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (String, Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 4. products_categories
+- `product_id` (Foreign Key, References products(id)) on delete cascade
+- `category_id` (Foreign Key, References categories(id)) on delete cascade
+- primary key (product_id, category_id)
+
+### 5. age_groups
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (String, Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 6. products_age_groups
+- `product_id` (Foreign Key, References products(id)) on delete cascade
+- `age_group_id` (Foreign Key, References age_groups(id)) on delete cascade
+- primary key (product_id, age_type_id)
+
+### 7. sole_materials
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 8. upper_materials
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 9. toe_shapes
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 10. heel_heights
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 11. weight_types
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 12. closure_types
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 13. seasons
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 14. gender_types
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 15. stock_items
+- `id` (Primary Key, INT, Auto Increment)
+- `product_id` (Foreign Key, References products(id))
+- `size_id` (Foreign Key, References size(id))
+- `cost_price` (Decimal(10,2), Not Null)
+- `sku` (varchar(50), UNIQUE, NOT NULL)
+- `current_stock` (INT, Default: 0)
+- `sold_quantity` (INT, Default: 0)
+- `returned_quantity` (INT, Default: 0)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 16. sizes
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 17. colors
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (varchar(50), Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 18. stock_items_colors
+- `color_id` (Foreign Key, References colors(id)) on delete cascade
+- `stock_item_id` (Foreign Key, References stock_items(id)) on delete cascade
+- primary key (color_id, stock_item_id)
+
+### 19. product_images
+- `id` (SERIAL PRIMARY KEY)
+- `product_id` (INTEGER References products(id)) ON DELETE CADCADE (create an index on it)
+- `image_url` (varchar(255) NOT NULL)
+- `alt_text` (varchar(255))
+- `is_primary` (BOOL Default false)
+
+### 20. brands
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (String, Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 31. styles
+- `id` (Primary Key, Integer, Auto Increment)
+- `name` (String, Not Null, Unique)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 30. inventory
+- `id` (SERIAL Primary KEY)
+- `stock_item_id` (Foreign Key References stock_items(id))
+- `store_id` (Foreign Key References stores(id))
+- `stock_quantity` (Integer Not Null Default: 0)
+- `return_quantity` (Integer Not Null Default: 0)
+- `sold_quantity` (Integer Not Null Default: 0)
+- `low_stock_threshold` (Integer, Nullable)
+- `location_in_store` (location_attributes, nullable) (location_attributes is a composite type created as: CREATE TYPE location_attributes AS (    floor VARCHAR(50),    rack VARCHAR(50),    shelf VARCHAR(50));)
+- `is_active` (Boolean, Not Null, Default: true)
+- `reorder_level` (Integer, Nullable)
+- `last_stock_update` (Timestamp, Not Null, Default: CURRENT_TIMESTAMP)
+- `last_sold_date` (Date, nullable)
+- `reorder_quantity` (INTEGER, Nullable)
+- `storage_type` (varchar(50), nullable)
+- `lead_time_to_restock` (INTEGER, Nullable)
+- `demand_forecast` (INTEGER, nullable)
+- `last_counted_date` (DATE, Nullable)
+- `counted_quantity` (INTEGER, Nullable)
+- `days_in_stock` (INTEGER, Nullable)
+- `selling_price` (DECIMAL, Nullable)
+- UNIQUE (stock_item_id,store_id)
+
+### 26. invoices
+- `id` (SERIAL PRIMARY KEY)
+- `invoice_number` (varchar(50),NOT NULL, UNIQUE)
+- `invoice_date` (TIMESTAMP, NOT NULL, Default:CURRENT_TIMESTAMP)
+- `transaction_type` (varchar(40), NOT NULL, Default: Sale)
+- `total_amount_payable` (Decimal, default: 0.00, NOT NULL) //negative in case of return; 
+- `payment_status` (varchar(40),NOT NULL, Default: pending)
+- `payment_mode` (varchar(40), NOT NULL, Default: cash)
+- `item_count` (INT, NOT NULL, Default:0)
+- `customer_id` (Foreign Key References customers(id), Nullable) ON delete NULL
+- `associate_id` (Foreign Key References associates(id), Nullable) ON delete NULL
+- `notes` (TEXT, Nullable)
+- `mrp_amount` (Decimal, NOT Null, Default: 0.00)
+- `discount` (decimal, NOT NULL, Default: 0.00)
+- `tax_amount` (decimal, NOT NULL, Default: 0.00)
+- `store_id` (Foreign Key References stores(id))
+- `original_invoice_id` (Foreign Key References invoices(id), Nullable) on delete cascade
+- `refund_method` (varchar(40),Nullable)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, NOT NULL, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, NOT NULL, Default: CURRENT_TIMESTAMP)
+
+
+### 27. invoice_items
+- `id` (SERIAL PRIMARY KEY)
+- `invoice_id` (Foreign Key References invoices(id))
+- `product_id` (Foreign Key References products(id))
+- `stock_item_id` (Foreign Key References stock_items(id))
+- `mrp_amount` (decimal)
+- `selling_amount` (decimal)
+- `discount` (decimal)
+- `tax_amount` (decimal)
+- `sold_quantity` (INTEGER, NOT NULL, Default: 0)
+- `returned_quantity` (INTEGER, NOT NULL, Default: 0)
+- `return_reason` (TEXT, Nullable)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 28. staff
+- `id` (SERIAL, PRIMARY KEY)
+- `employee_id` (varchar(50),NOT NULL, UNIQUE)
+- `name` (varchar(40), NOT NULL)
+- `dob` (DATE, Nullable)
+- `phone_number` (char(10), Unique, Not Null)
+- `street_address` (varchar(50), NULL)
+- `town_id` (foreign key References towns(id))
+- `city_id` (Foreign Key References cities(id))
+- `state_id` (Foreign Key References states(id))
+- `preferred_language_id` (Foreign Key References preferred_languages(id),NUllable)
+- `anniversary` (DATE, Nullable)
+- `email` (varchar(100),Nullable)
+- `joining_date` (DATE, Nullable)
+- `role` (varchar(40), NOT NULL, Default: sales_help)
+- `salary` (INTEGER, NOT NULL, Default: 0)
+- `total_sales` (INT, NOT NULL, Default: 0)
+- `reports_to_id` (Foreign Key References associates(id))
+- `employment_status` (varchar(40), NOT NULL, Default: 'active')
+- `termination_date` (Date, Nullable)
+- `termination_reason` (TEXT, Nullable)
+- `target_sales` (INTEGER, Nullable)
+- `performance_rating` (varchar(50),nullable)
+- `emergency_contact_name` (varchar(40),nullable)
+- `emergency_phone_number` (char(10),nullable)
+- `notes` (text,nullable)
+- `store_id` (Foreign Key References stores(id))
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 29. stores
+- `id` (SERIAL, Primary Key)
+- `store_code` (varchar(40), UNIQUE NOT Null)
+- `location` (POINT)
+- `opening_date` (DATE, Not NULL)
+- `store_type` (varchar(40), Not NULL)
+- `google_maps_url` (varchar(255),NOT NULL)
+- `geohash` (varchar(12),nullable)
+- `phone_number` (char(10), Unique, Not Null)
+- `street_address` (varchar(50), NULL)
+- `town_id` (foreign key References towns(id))
+- `city_id` (Foreign Key References cities(id))
+- `state_id` (Foreign Key References states(id))
+- `email` (varchar(40),NOT NULL)
+- `manager_id` (Foreign Key References associates(id))
+- `lease_start_date` (DATE, nullable)
+- `lease_end_date` (DATE, nullable)
+- `average_foot_traffic` (INTEGER, nullable)
+- `store_size_sqft` (DECIMAL, nullable)
+- `nearby_attractions` (TEXT, nullable)
+- `competition_level` (varchar(20),nullable)
+- `market_segment` (varchar(40),nullable)
+- `deleted_at` (Timestamp, Default: Null)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+### 30. users
+- `id` (SERIAL, PRIMARY KEY)
+- `username` (varchar(50), NOT NULL, UNIQUE)
+- `password_hash` (varchar(255), NOT NULL)
+- `role` (ENUM('admin', 'store_operator') NOT NULL)
+- `store_id` (Foreign Key References stores(id))
+- `email` (varchar(255), UNIQUE, NUllable)
+- `last_login` (TIMESTAMP, Nullable)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `updated_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+- `deleted_at` (Timestamp, Default: Null)
+
+### 32. gst_percent
+- `id` (SERIAL, PRIMARY KEY)
+- `minimum` (DECIMAL, NOT NULL)
+- `maximum` (DECIMAL, NOT NULL)
+- `gst_percent` (DECIMAL, NOT NULL)
+- `created_at` (Timestamp, Default: CURRENT_TIMESTAMP)
+
+
+## Relationships
+
+
+# End of Schema
+
+
+
+
+future considerations: 
+1. index columns that are used as foreign keys
+2. use on delete and on update actions; 
+3. normalisation
+4. index columns used in WHERE, ORDER BY, JOIN
+5. can use composite indexes
+6. can use partial indexes
+7. understand diff. index types; 
+8. use CHECK constraints wherever necessary
+9. consider making history tables; 
+10. use EXPLAIN
+11. consider future growth potential for data types; 
