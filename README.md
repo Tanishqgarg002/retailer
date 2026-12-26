@@ -1,3 +1,7 @@
+## Project Evolution
+- **v2 (This Repo) — Multi-Store Web Platform:** Centralized backend built with Node.js, Express, PostgreSQL, Redis, Socket.IO, and AWS S3 for real-time inventory sync, invoicing, and role-based access.
+- **v1 — Local-First Desktop App ([View Repo](https://github.com/tanishqgarg002/retail_master)):** Offline Windows POS and inventory system built with Electron, React, and SQLite.
+
 # Retail Master
 
 Retail Master is a full-stack retail operations application for managing store sales, inventory, customers, invoices, products, staff, attributes, and GST configurations. The project has a React/Vite administrator and store interface and an Express/PostgreSQL API with Redis and Socket.IO integrations for real-time updates.
